@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-espresso-void: #080604;
+  --color-espresso-deep: #0E0A07;
+  --color-espresso-rich: #17100B;
+  --color-espresso-umber: #2C1A12;
+  --color-espresso-roast: #462B1D;
+  --color-forest-deep: #0F1A13;
+  --color-forest-moss: #1A2B20;
+  --color-forest-pine: #273F2F;
+  --color-forest-sage: #4B6352;
+  --color-gold-antique: #B88F4A;
+  --color-gold-warm: #C9A461;
+  --color-gold-champagne: #E2C892;
+  --color-ivory-parchment: #F3ECE2;
+  --color-ivory-muted: #B8ADA0;
+  --color-ivory-dim: #7C7166;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #080604;
+  --bg-surface: #110C09;
+  --bg-forest: #0F1A13;
+  --ink-primary: #F3ECE2;
+  --ink-secondary: #B8ADA0;
+  --accent-gold: #C9A461;
+  --border-hairline: rgba(201, 164, 97, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle luxury film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Refined selection */
+::selection {
+  background: rgba(201, 164, 97, 0.28);
+  color: #F3ECE2;
+}
+
+/* Minimal custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080604;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 164, 97, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 164, 97, 0.5);
+}
+
+/* Editorial typography utilities */
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 164, 97, 0.55),
+    transparent
+  );
+}
+
+.gold-rule-left {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(201, 164, 97, 0.7),
+    rgba(201, 164, 97, 0.1),
+    transparent
+  );
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.section-surface {
+  position: relative;
+  z-index: 20;
+}
+
+/* Slow ambient drift animation for hero scroll cue */
+@keyframes mistDrift {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(8px) scaleY(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-mist-drift {
+  animation: mistDrift 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-mist-drift {
+    animation: none;
+  }
+}

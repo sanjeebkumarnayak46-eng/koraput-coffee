@@ -1,0 +1,17 @@
+# Dependencies
+/node_modules
+
+# Next.js
+/.next/
+/out/
+
+# Local environment secrets (never commit live payment keys!)
+.env.local
+.env
+
+# Runtime customer orders (use a proper database in production)
+/data/
+# Protect all environment secrets
+.env*
+!.env.example
+*.tsbuildinfo
