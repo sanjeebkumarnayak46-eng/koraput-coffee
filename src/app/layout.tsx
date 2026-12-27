@@ -20,9 +20,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "KORAPUT COFFEE — From the Hills. Into Your Soul.",
   icons: {
-  icon: "/koraput-coffee-logo.png",
-  shortcut: "/koraput-coffee-logo.png",
-  apple: "/koraput-coffee-logo.png",
+  icon: "/images/koraput-coffee-logo.png",
+ shortcut: "/images/koraput-coffee-logo.png",
+apple: "/images/koraput-coffee-logo.png",
 },
   verification: {
   google: "pOvrRr1FmerfbBXjmI7jeMFXWnpLThKvEl74-a9bZSc",
