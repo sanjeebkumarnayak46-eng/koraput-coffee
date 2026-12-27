@@ -276,17 +276,30 @@ export function CoffeeScene() {
       }
     };
 
+let scrollFrame = 0;
+
+const scheduleScrollUpdate = () => {
+  if (scrollFrame) return;
+
+  scrollFrame = window.requestAnimationFrame(() => {
+    scrollFrame = 0;
+    updateScroll();
+  });
+};
+
+
     const onPointerMove = (e: PointerEvent) => {
       pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointerRef.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
 
     updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
     window.addEventListener("resize", updateScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("scroll", scheduleScrollUpdate);
+  if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
       window.removeEventListener("resize", updateScroll);
       window.removeEventListener("pointermove", onPointerMove);
     };
@@ -306,10 +319,10 @@ export function CoffeeScene() {
       >
         <Canvas
           shadows
-          dpr={[1, 1.75]}
+          dpr={[1, 1.25]}
           camera={{ position: [0, 0.35, 6.2], fov: 36, near: 0.1, far: 40 }}
           gl={{
-            antialias: true,
+            antialias: false,
             alpha: true,
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.1,

@@ -19,6 +19,14 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "KORAPUT COFFEE — From the Hills. Into Your Soul.",
+  icons: {
+  icon: "/koraput-coffee-logo.png",
+  shortcut: "/koraput-coffee-logo.png",
+  apple: "/koraput-coffee-logo.png",
+},
+  verification: {
+  google: "pOvrRr1FmerfbBXjmI7jeMFXWnpLThKvEl74-a9bZSc",
+},
   description:
     "Single-estate shade-grown Arabica from the misty Eastern Ghats of Koraput, Odisha, India. Harvested at 900–1,200 meters, slow-dried under mountain sun, and small-batch roasted.",
   keywords: [

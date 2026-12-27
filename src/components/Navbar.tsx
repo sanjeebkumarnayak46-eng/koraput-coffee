@@ -44,35 +44,11 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             className="group flex items-center gap-3.5 focus:outline-none"
             aria-label="KORAPUT COFFEE Home"
           >
-            <svg
-              viewBox="0 0 36 36"
-              className="h-8 w-8 shrink-0 text-gold-warm transition-transform duration-700 group-hover:scale-105"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle
-                cx="18"
-                cy="18"
-                r="16.2"
-                stroke="currentColor"
-                strokeWidth="0.9"
-                strokeOpacity="0.55"
-              />
-              {/* Subtle Koraput mountain silhouette + coffee bean center */}
-              <path
-                d="M7 22.5L13.5 14L17.5 19L22.5 12.5L29 22.5"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M11 25.5H25"
-                stroke="currentColor"
-                strokeWidth="0.9"
-                strokeOpacity="0.7"
-              />
-            </svg>
+           <img
+  src="/images/koraput-coffee-logo.png"
+  alt="Koraput Coffee House"
+  className="h-10 w-10 rounded-full object-cover shrink-0"
+/>
             <div className="flex flex-col leading-none">
               <span className="font-display text-lg font-medium tracking-[0.22em] text-ivory-parchment md:text-xl">
                 KORAPUT
