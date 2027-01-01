@@ -51,12 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
-    <head>
-  <meta
-    name="google-site-verification"
-    content="pOvrRr1FmerfbBXjmI7jeMFXWnpLThKvEl74-a9bZSc"
-  />
-</head>
+   
       <body className="bg-espresso-void text-ivory-parchment antialiased">
         <div className="film-grain" aria-hidden="true" />
         {children}
